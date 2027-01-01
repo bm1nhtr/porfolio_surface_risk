@@ -47,8 +47,6 @@ PortfolioRiskSurface/
 │       ├── portfolio_contours.png
 │       ├── portfolio_heatmap.png
 │       └── taylor_approx.png
-├── notebook/
-│   └── portfolio-risk-surface.ipynb
 ├── presentation/
 │   ├── fonts/
 │   ├── portfolio_risk_surface_en.pdf
