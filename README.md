@@ -2,11 +2,11 @@
 
 Local analysis of the portfolio value
 
-\[
+```math
 V(S_1, S_2) = w_1 S_1 + w_2 S_2 + k \sin(S_1/20)\cos(S_2/20)
-\]
+```
 
-The calculation lives in `src/`. The Streamlit app is in `app/`. Study notes are in `docs/DOC.md`. The original notebook is in `notebook/`.
+The calculation lives in `src/`. The Streamlit app is in `app/`. Study notes are in `docs/DOC.md`. The analysis notebook is in `notebook/`.
 
 ## Setup
 
