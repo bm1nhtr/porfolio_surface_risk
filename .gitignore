@@ -9,3 +9,4 @@ venv/
 
 # Slide generator, kept local
 presentation/build_slides.py
+template_presentation/

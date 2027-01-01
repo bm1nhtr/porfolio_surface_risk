@@ -92,7 +92,7 @@ A contour line joins all points with the **same** $V$. It is a horizontal cut of
 
 ![Contour lines of portfolio value](img/portfolio_contours.png)
 
-On this surface the contours are nearly straight and tilted. They slope more steeply than $45^\circ$ because $w_1 = 100 > w_2 = 80$: if $S_1$ rises, $S_2$ must fall more to keep $V$ unchanged.
+On this surface the contours are nearly straight and tilted. They slope more steeply than $45^\circ$ because $w_1 = 100 \gt w_2 = 80$: if $S_1$ rises, $S_2$ must fall more to keep $V$ unchanged.
 
 The contour $V = 18{,}000$ is the set of price pairs that leave wealth unchanged. At $(100, 100)$, the portfolio is worth about $17{,}986$. If both prices rise together, you move to higher contours.
 
@@ -114,8 +114,8 @@ $$
 V - (100 S_1 + 80 S_2) = \phi
 $$
 
-- blue: $\phi > 0$, $\phi$ adds value
-- red: $\phi < 0$, $\phi$ subtracts value
+- blue: $\phi \gt 0$, $\phi$ adds value
+- red: $\phi \lt 0$, $\phi$ subtracts value
 - white: $\phi \approx 0$
 
 At $(100, 100)$:
@@ -188,7 +188,7 @@ Section 1 looked at the whole surface. Now we zoom in on one market state and as
 
 ## Read this first
 
-- Pick the point $(S_1^*, S_2^*) = (100, 100)$. Both assets trade at 100.
+- Pick the point $(S_1^{\ast}, S_2^{\ast}) = (100, 100)$. Both assets trade at 100.
 - At that point, $V \approx 17{,}986$.
 - The question is: if we nudge prices slightly from here, how does $V$ change?
 - The two answers are the partial derivatives: slope in $S_1$, and slope in $S_2$.
@@ -201,7 +201,7 @@ Section 1 looked at the whole surface. Now we zoom in on one market state and as
 Pick
 
 $$
-(S_1^*, S_2^*) = (100, 100)
+(S_1^{\ast}, S_2^{\ast}) = (100, 100)
 $$
 
 At this exact point, both assets trade at 100 dollars. The portfolio value here is about $17{,}986$ dollars.
@@ -253,34 +253,30 @@ $$
 Hold $S_2$ fixed. Then $w_2 S_2$ is constant, $w_1 S_1$ contributes $w_1$, and only $\sin(S_1/20)$ changes inside the interaction term:
 
 $$
-\frac{\partial V}{\partial S_1}
-= w_1 + k \cdot \frac{1}{20} \cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_1} = w_1 + k \cdot \frac{1}{20} \cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
 $$
 
 Hold $S_1$ fixed. Then $w_1 S_1$ is constant, $w_2 S_2$ contributes $w_2$, and only $\cos(S_2/20)$ changes:
 
 $$
-\frac{\partial V}{\partial S_2}
-= w_2 + k \cdot \sin\left(\frac{S_1}{20}\right) \cdot \left(-\frac{1}{20}\right)\sin\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_2} = w_2 + k \cdot \sin\left(\frac{S_1}{20}\right) \cdot \left(-\frac{1}{20}\right)\sin\left(\frac{S_2}{20}\right)
 $$
 
 So the partial derivatives of our model are:
 
 $$
-\frac{\partial V}{\partial S_1}
-= w_1 + \frac{k}{20} \cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_1} = w_1 + \frac{k}{20} \cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
 $$
 
 $$
-\frac{\partial V}{\partial S_2}
-= w_2 - \frac{k}{20} \sin\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_2} = w_2 - \frac{k}{20} \sin\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
 $$
 
 $\cos(S_1/20)$ is not a new model. It appears when we differentiate $\sin(S_1/20)$. The factor $k/20$ is $k$ times the chain-rule factor $1/20$.
 
 ### Generalized form
 
-The $20$ is only the scale we chose for the ripple. If we write the interaction term with a free scale $a > 0$,
+The $20$ is only the scale we chose for the ripple. If we write the interaction term with a free scale $a \gt 0$,
 
 $$
 V = w_1 S_1 + w_2 S_2 + k \sin\left(\frac{S_1}{a}\right)\cos\left(\frac{S_2}{a}\right)
@@ -289,13 +285,11 @@ $$
 the same chain rule gives
 
 $$
-\frac{\partial V}{\partial S_1}
-= w_1 + \frac{k}{a} \cos\left(\frac{S_1}{a}\right)\cos\left(\frac{S_2}{a}\right)
+\frac{\partial V}{\partial S_1} = w_1 + \frac{k}{a} \cos\left(\frac{S_1}{a}\right)\cos\left(\frac{S_2}{a}\right)
 $$
 
 $$
-\frac{\partial V}{\partial S_2}
-= w_2 - \frac{k}{a} \sin\left(\frac{S_1}{a}\right)\sin\left(\frac{S_2}{a}\right)
+\frac{\partial V}{\partial S_2} = w_2 - \frac{k}{a} \sin\left(\frac{S_1}{a}\right)\sin\left(\frac{S_2}{a}\right)
 $$
 
 - $w_1$ and $w_2$ set the baseline slopes from the shares.
@@ -305,13 +299,11 @@ $$
 Our report uses the special case $a = 20$. With $w_1 = 100$, $w_2 = 80$, $k = 50$, we have $k/20 = 2.5$:
 
 $$
-\frac{\partial V}{\partial S_1}
-= 100 + 2.5 \cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_1} = 100 + 2.5 \cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
 $$
 
 $$
-\frac{\partial V}{\partial S_2}
-= 80 - 2.5 \sin\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_2} = 80 - 2.5 \sin\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
 $$
 
 Shares alone would give the constant slopes $w_1$ and $w_2$. The extra pieces come from the interaction term, so the slopes change from point to point.
@@ -327,17 +319,17 @@ $$
 - $\partial V / \partial S_1 \approx 100.20$
 - $\partial V / \partial S_2 \approx 77.70$
 
-The partial derivative $\partial V / \partial S_1 \approx 100.20$ means that if $S_1$ increases by $\$1$ while $S_2$ stays fixed, the portfolio value increases by approximately $\$100.20$. This is slightly more than $w_1 = 100$ because of the nonlinear $\phi$ term's contribution at this specific point.
+The partial derivative $\partial V / \partial S_1 \approx 100.20$ means that if $S_1$ increases by <span>$</span>1 while $S_2$ stays fixed, the portfolio value increases by approximately <span>$</span>100.20. This is slightly more than $w_1 = 100$ because of the nonlinear $\phi$ term's contribution at this specific point.
 
-The partial derivative $\partial V / \partial S_2 \approx 77.70$ means that if $S_2$ increases by $\$1$ while $S_1$ stays fixed, the portfolio value increases by approximately $\$77.70$. This is slightly less than $w_2 = 80$ because of the nonlinear $\phi$ term's contribution at this specific point.
+The partial derivative $\partial V / \partial S_2 \approx 77.70$ means that if $S_2$ increases by <span>$</span>1 while $S_1$ stays fixed, the portfolio value increases by approximately <span>$</span>77.70. This is slightly less than $w_2 = 80$ because of the nonlinear $\phi$ term's contribution at this specific point.
 
-If $S_1$ increases from $\$100$ to $\$102$ while $S_2$ stays at $\$100$, the price step is $\Delta S_1 = 2$. Using the partial derivative at the starting point:
+If $S_1$ increases from <span>$</span>100 to <span>$</span>102 while $S_2$ stays at <span>$</span>100, the price step is $\Delta S_1 = 2$. Using the partial derivative at the starting point:
 
 $$
 \Delta V \approx 100.20 \times 2 = 200.40
 $$
 
-So $V$ increases by approximately $\$200.40$. The number $100.20$ is a rate, dollars of $V$ per dollar of $S_1$. The change in $V$ is that rate times the size of the move.
+So $V$ increases by approximately <span>$</span>200.40. The number $100.20$ is a rate, dollars of $V$ per dollar of $S_1$. The change in $V$ is that rate times the size of the move.
 
 Plugging $102$ into `compute_partial_derivatives` answers a different question. It returns the new slope at $(102, 100)$, not the change in portfolio value along the way from $100$ to $102$.
 
@@ -352,7 +344,7 @@ The figure shows the same two slopes. Near $(100, 100)$, the orange line is the 
 Near $(100, 100)$:
 
 $$
-\Delta V \approx 100.20\,\Delta S_1 + 77.70\,\Delta S_2
+\Delta V \approx 100.20\thinspace \Delta S_1 + 77.70\thinspace \Delta S_2
 $$
 
 This is the same first-order Taylor approximation written in vector form:
@@ -424,7 +416,7 @@ Examples:
 - $\mathbf{u} = (1, 1)$: both assets increase equally
 - $\mathbf{u} = (1, -1)$: $S_1$ up, $S_2$ down, a spread move
 
-For a directional derivative, $\mathbf{u}$ is taken as a unit vector, $\|\mathbf{u}\| = 1$. The vector $(1, 1)$ first becomes $(1/\sqrt{2},\ 1/\sqrt{2})$.
+For a directional derivative, $\mathbf{u}$ is taken as a unit vector, $\Vert \mathbf{u}\Vert  = 1$. The vector $(1, 1)$ first becomes $(1/\sqrt{2},\ 1/\sqrt{2})$.
 
 ---
 
@@ -496,41 +488,31 @@ High curvature means the slope changes quickly, so the linear approximation fail
 The Hessian is the matrix of second partial derivatives:
 
 $$
-H
-=
-\begin{pmatrix}
-\partial^2 V / \partial S_1^2 & \partial^2 V / \partial S_1 \partial S_2 \\
-\partial^2 V / \partial S_2 \partial S_1 & \partial^2 V / \partial S_2^2
-\end{pmatrix}
+H = \begin{pmatrix} \partial^2 V / \partial S_1^2 & \partial^2 V / \partial S_1 \partial S_2 \cr \partial^2 V / \partial S_2 \partial S_1 & \partial^2 V / \partial S_2^2 \end{pmatrix}
 $$
 
 Start from the first derivatives of our model:
 
 $$
-\frac{\partial V}{\partial S_1}
-= w_1 + \frac{k}{20}\cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_1} = w_1 + \frac{k}{20}\cos\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
 $$
 
 $$
-\frac{\partial V}{\partial S_2}
-= w_2 - \frac{k}{20}\sin\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
+\frac{\partial V}{\partial S_2} = w_2 - \frac{k}{20}\sin\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
 $$
 
 The share terms $w_1 S_1 + w_2 S_2$ have second derivatives equal to zero. Differentiating the interaction terms once more gives
 
 $$
-\frac{\partial^2 V}{\partial S_1^2}
-= -\frac{k}{400}\sin\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
+\frac{\partial^2 V}{\partial S_1^2} = -\frac{k}{400}\sin\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
 $$
 
 $$
-\frac{\partial^2 V}{\partial S_2^2}
-= -\frac{k}{400}\sin\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
+\frac{\partial^2 V}{\partial S_2^2} = -\frac{k}{400}\sin\left(\frac{S_1}{20}\right)\cos\left(\frac{S_2}{20}\right)
 $$
 
 $$
-\frac{\partial^2 V}{\partial S_1 \partial S_2}
-= -\frac{k}{400}\cos\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
+\frac{\partial^2 V}{\partial S_1 \partial S_2} = -\frac{k}{400}\cos\left(\frac{S_1}{20}\right)\sin\left(\frac{S_2}{20}\right)
 $$
 
 The factor $400 = 20^2$ comes from the chain rule twice. In code:
@@ -543,7 +525,7 @@ h12 = -k/400 * np.cos(s1/20) * np.sin(s2/20)
 
 ### Generalized form
 
-If the ripple scale is a free number $a > 0$,
+If the ripple scale is a free number $a \gt 0$,
 
 $$
 V = w_1 S_1 + w_2 S_2 + k \sin\left(\frac{S_1}{a}\right)\cos\left(\frac{S_2}{a}\right)
@@ -552,14 +534,11 @@ $$
 then
 
 $$
-\frac{\partial^2 V}{\partial S_1^2}
-= \frac{\partial^2 V}{\partial S_2^2}
-= -\frac{k}{a^2}\sin\left(\frac{S_1}{a}\right)\cos\left(\frac{S_2}{a}\right)
+\frac{\partial^2 V}{\partial S_1^2} = \frac{\partial^2 V}{\partial S_2^2} = -\frac{k}{a^2}\sin\left(\frac{S_1}{a}\right)\cos\left(\frac{S_2}{a}\right)
 $$
 
 $$
-\frac{\partial^2 V}{\partial S_1 \partial S_2}
-= -\frac{k}{a^2}\cos\left(\frac{S_1}{a}\right)\sin\left(\frac{S_2}{a}\right)
+\frac{\partial^2 V}{\partial S_1 \partial S_2} = -\frac{k}{a^2}\cos\left(\frac{S_1}{a}\right)\sin\left(\frac{S_2}{a}\right)
 $$
 
 Our report uses $a = 20$, so $a^2 = 400$. A smaller $a$ makes the surface bend more sharply.
@@ -571,12 +550,7 @@ Our report uses $a = 20$, so $a^2 = 400$. A smaller $a$ makes the surface bend m
 With $k = 50$:
 
 $$
-H(100, 100)
-\approx
-\begin{pmatrix}
-0.034 & 0.034 \\
-0.034 & 0.034
-\end{pmatrix}
+H(100, 100) \approx \begin{pmatrix} 0.034 & 0.034 \cr 0.034 & 0.034 \end{pmatrix}
 $$
 
 Here $h_{11} = h_{12} = h_{22}$. The eigenvalues are
@@ -588,9 +562,7 @@ $$
 The matching unit eigenvectors are about
 
 $$
-\mathbf{v}_1 = \left(\frac{1}{\sqrt{2}},\ \frac{1}{\sqrt{2}}\right),
-\qquad
-\mathbf{v}_2 = \left(\frac{1}{\sqrt{2}},\ -\frac{1}{\sqrt{2}}\right)
+\mathbf{v}_1 = \left(\frac{1}{\sqrt{2}},\ \frac{1}{\sqrt{2}}\right), \qquad \mathbf{v}_2 = \left(\frac{1}{\sqrt{2}},\ -\frac{1}{\sqrt{2}}\right)
 $$
 
 So the surface bends upward when both prices move together, and has no second-order bend when one price rises and the other falls.
@@ -603,8 +575,8 @@ Left: the two principal directions at $(100, 100)$. Middle: after removing the l
 
 ## 4. How to read the eigenvalues
 
-- $\lambda > 0$: in that principal direction the surface bends upward. The slope increases as we move.
-- $\lambda < 0$: in that principal direction the surface bends downward. The slope decreases as we move.
+- $\lambda \gt 0$: in that principal direction the surface bends upward. The slope increases as we move.
+- $\lambda \lt 0$: in that principal direction the surface bends downward. The slope decreases as we move.
 - Large $|\lambda|$: sharp bend. The linear approximation fails quickly.
 - $\lambda \approx 0$: almost no second-order bend. The linear approximation stays useful longer.
 
@@ -621,18 +593,13 @@ If the two eigenvalues had opposite signs, the point would be a saddle: upward b
 The general second-order Taylor expansion is
 
 $$
-f(\mathbf{x})
-\approx
-f(\mathbf{a})
-+ \nabla f(\mathbf{a})^\top (\mathbf{x} - \mathbf{a})
-+ \frac12 (\mathbf{x} - \mathbf{a})^\top H(\mathbf{a}) (\mathbf{x} - \mathbf{a})
+f(\mathbf{x}) \approx f(\mathbf{a}) + \nabla f(\mathbf{a})^\top (\mathbf{x} - \mathbf{a}) + \frac12 (\mathbf{x} - \mathbf{a})^\top H(\mathbf{a}) (\mathbf{x} - \mathbf{a})
 $$
 
-Write the move as $\mathbf{x} - \mathbf{a} = d\,\mathbf{u}$, with $\mathbf{u}$ a unit vector and $d$ the distance. The quadratic contribution is
+Write the move as $\mathbf{x} - \mathbf{a} = d\thinspace \mathbf{u}$, with $\mathbf{u}$ a unit vector and $d$ the distance. The quadratic contribution is
 
 $$
-\frac12 \mathbf{d}^\top H \mathbf{d}
-= \frac12 d^2 \, \mathbf{u}^\top H \mathbf{u}
+\frac12 \mathbf{d}^\top H \mathbf{d} = \frac12 d^2 \thinspace  \mathbf{u}^\top H \mathbf{u}
 $$
 
 If $\mathbf{u}$ is a unit eigenvector, $H\mathbf{u} = \lambda \mathbf{u}$, so $\mathbf{u}^\top H \mathbf{u} = \lambda$, and the formula simplifies to
@@ -678,14 +645,10 @@ The full surface does not need to be recomputed after every small price move. A 
 
 ## 1. First-order approximation
 
-Expand around a starting point $(S_1^*, S_2^*)$:
+Expand around a starting point $(S_1^{\ast}, S_2^{\ast})$:
 
 $$
-V(S_1, S_2)
-\approx
-V(S_1^*, S_2^*)
-+ \frac{\partial V}{\partial S_1}(S_1 - S_1^*)
-+ \frac{\partial V}{\partial S_2}(S_2 - S_2^*)
+V(S_1, S_2) \approx V(S_1^{\ast}, S_2^{\ast}) + \frac{\partial V}{\partial S_1}(S_1 - S_1^{\ast}) + \frac{\partial V}{\partial S_2}(S_2 - S_2^{\ast})
 $$
 
 This is the same first-order Taylor formula as before:
@@ -711,24 +674,13 @@ For this small move, the tangent plane is already very close.
 Add the Hessian term:
 
 $$
-V
-\approx
-V^*
-+ \nabla V^\top \Delta\mathbf{S}
-+ \frac12 \Delta\mathbf{S}^\top H \Delta\mathbf{S}
+V \approx V^{\ast} + \nabla V^\top \Delta\mathbf{S} + \frac12 \Delta\mathbf{S}^\top H \Delta\mathbf{S}
 $$
 
 Written out with the Hessian entries:
 
 $$
-\frac12 \Delta\mathbf{S}^\top H \Delta\mathbf{S}
-=
-\frac12
-\left(
-h_{11}(\Delta S_1)^2
-+ 2 h_{12}\,\Delta S_1\,\Delta S_2
-+ h_{22}(\Delta S_2)^2
-\right)
+\frac12 \Delta\mathbf{S}^\top H \Delta\mathbf{S} = \frac12 \left( h_{11}(\Delta S_1)^2 + 2 h_{12}\thinspace \Delta S_1\thinspace \Delta S_2 + h_{22}(\Delta S_2)^2 \right)
 $$
 
 In Python the square is `**`, not `^`:
