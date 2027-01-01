@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.streamlit/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Slide generator, kept local
+presentation/build_slides.py
